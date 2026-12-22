@@ -6,10 +6,10 @@ into a chart or a downloadable data table, and draw regional tables as a
 choropleth of Finland's municipalities, regions or wellbeing services counties
 — all in the browser, with a shareable link for every view.
 
+**Live app: <https://finstat.saavuori.live/>**
+
 > Data © Statistics Finland, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 > finstats is an independent project and is not affiliated with Statistics Finland.
-
-![finstats](docs/screenshot.png)
 
 ## What it does
 
@@ -90,7 +90,7 @@ docker run --rm -p 8080:8080 finstats
 | Source | Use | Licence |
 | ------ | --- | ------- |
 | [PxWeb API](https://pxdata.stat.fi/api1.html) (`pxdata.stat.fi`) | all statistical tables (json-stat2) | CC BY 4.0 |
-| [WFS](https://geo.stat.fi/geoserver/tilastointialueet/wfs) (`geo.stat.fi`) | municipality boundaries for the map | CC BY 4.0 |
+| [WFS](https://geo.stat.fi/geoserver/tilastointialueet/wfs) (`geo.stat.fi`) | area boundaries for the map (municipalities, regions, …) | CC BY 4.0 |
 
 Details, limits and quirks: [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md).
 
@@ -109,7 +109,7 @@ Before running it:
 
 - **Point DNS at the host** — an A/AAAA record for your domain (a free
   `*.duckdns.org` name works fine; the reference deployment uses
-  `finstat.saavuori.live`). Caddy issues the certificate on the first
+  [`finstat.saavuori.live`](https://finstat.saavuori.live/)). Caddy issues the certificate on the first
   request once it resolves.
 - **Open ports 80 and 443** to the host, and have Podman (rootless is fine) or
   Docker with a compose plugin installed.

@@ -4,6 +4,8 @@ finstats follows the same pipeline as the sibling apps (`bensa`, `ratikka`,
 `tieliikenne`): GitHub Actions builds a multi-arch image on every push to
 `main`, and the Oracle host pulls and redeploys it on a cron.
 
+Live app: <https://finstat.saavuori.live/>
+
 ## Pipeline
 
 1. **Push to `main`** (with changes outside docs/scripts/deploy).
@@ -34,8 +36,10 @@ finstat.saavuori.live     ──▶│ ratikka_ratikka-caddy │──▶ finsta
                              └───────────────────────┘     (web-proxy network)
 ```
 
-The live deployment uses `finstat.saavuori.live`; the domain is a parameter
-everywhere, so nothing in the repo hardcodes it.
+The live deployment uses `finstat.saavuori.live`. The domain is a parameter of
+the installer, so no code or config depends on it; the only place that needs
+editing for another domain is the changelog page's link back to the app, in
+`scripts/changelog-template.html`.
 
 ### First-time setup
 
