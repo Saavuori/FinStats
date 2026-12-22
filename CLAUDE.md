@@ -110,6 +110,7 @@ Push to `main` → CI tags, builds a multi-arch image, pushes to
 `ghcr.io/saavuori/finstats:latest`. The Oracle host runs a 5-minute cron
 (`deploy/update.sh`) that pulls and redeploys. TLS is terminated by the Caddy
 container in the *ratikka* stack, which proxies the public domain over the
-shared external `web-proxy` podman network (live: `finstat.saavuori.live`).
+shared external `web-proxy` podman network (live: <https://finstat.saavuori.live/>).
 `deploy/install.sh <domain>` does the whole host setup and takes the domain as a
-parameter — nothing else hardcodes it. See `docs/DEPLOYMENT.md`.
+parameter; only the changelog page's back link
+(`scripts/changelog-template.html`) and the docs name the live one. See `docs/DEPLOYMENT.md`.
