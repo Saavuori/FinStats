@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { Search, Folder, Table2, ChevronRight, Loader2 } from 'lucide-react'
+import { Search, ChevronRight, Loader2 } from 'lucide-react'
 import { browse, cleanTitle, search, tableRef, type Lang, type SearchHit } from '../lib/pxweb'
 import { shortDate } from '../lib/dates'
 import type { DbNode } from '../types'
+
+/** Searches offered under the empty search box, to show what it understands. */
+const EXAMPLES = ['Population', 'Wages', 'Electricity', 'CO2']
 
 interface Props {
   lang: Lang
@@ -79,18 +82,26 @@ function TableBrowser({ lang, onSelect, home }: Props) {
   return (
     <div className="browser">
       <div className="browser-search">
-        <Search size={16} />
+        <Search size={22} />
         <input
           value={query}
-          placeholder="Search thousands of StatFin tables… (e.g. population, wages, CO2)"
+          placeholder="Search Finland’s statistics"
           aria-label="Search tables"
           onChange={(e) => setQuery(e.target.value)}
         />
-        {loading && <Loader2 size={16} className="spin" />}
+        {loading && <Loader2 size={18} className="spin" />}
       </div>
 
       {!debounced && crumbs.length === 0 && home && (
         <>
+          <div className="examples">
+            Try
+            {EXAMPLES.map((t) => (
+              <button key={t} onClick={() => setQuery(t)}>
+                {t}
+              </button>
+            ))}
+          </div>
           {home}
           <h3 className="section-title">Browse all subjects</h3>
         </>
@@ -110,12 +121,11 @@ function TableBrowser({ lang, onSelect, home }: Props) {
 
       {error && <div className="error-row">{error}</div>}
 
-      <ul className="node-list">
+      <ul className={!debounced && home && crumbs.length === 0 ? 'node-list node-columns' : 'node-list'}>
         {debounced
           ? hits.map((h) => (
               <li key={h.path + h.id}>
                 <button onClick={() => onSelect(tableRef(h.path, h.id), cleanTitle(h.title))}>
-                  <Table2 size={16} className="ico-table" />
                   <span className="node-text">{cleanTitle(h.title)}</span>
                   {h.published && <span className="node-date">updated {shortDate(h.published)}</span>}
                 </button>
@@ -124,11 +134,6 @@ function TableBrowser({ lang, onSelect, home }: Props) {
           : nodes.map((n) => (
               <li key={n.id}>
                 <button onClick={() => openNode(n)}>
-                  {n.type === 'l' ? (
-                    <Folder size={16} className="ico-folder" />
-                  ) : (
-                    <Table2 size={16} className="ico-table" />
-                  )}
                   <span className="node-text">{cleanTitle(n.text)}</span>
                   {n.type === 't' && n.updated && <span className="node-date">updated {shortDate(n.updated)}</span>}
                   {n.type === 'l' && <ChevronRight size={15} className="node-chev" />}

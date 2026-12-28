@@ -3,6 +3,18 @@
 All notable changes to this project are documented here. The version headings
 match the tags CI generates on each push to `main`.
 
+## [v0.0.28] - 2026-12-28
+
+### Changed
+- **A quieter, minimalist look**: the boxes and borders are gone, and space
+  and type do the grouping instead. The search box is now the landing page's
+  headline, with a few example searches to try, and all subjects are listed in
+  columns. Colour is kept for the data; buttons and selections are plain ink.
+- **Easier to read**: a new typeface (Instrument Sans, served by the app
+  itself), stronger contrast for small text in both themes, and each
+  dimension shows its current pick on a line of its own.
+- The finstats name in the top bar leads back to the front page.
+
 ## [v0.0.26] - 2026-10-07
 
 ### Added

@@ -97,6 +97,9 @@ See `docs/DATA_SOURCES.md` for the full contract and quirks.
   `lib/palette.ts`, stepped separately for light and dark. Run the data-viz
   validator before changing a hex; a series keeps its colour slot while others
   come and go.
+- The UI is one flat sheet: no cards; space and type do the grouping. Colour is
+  for data and errors only, controls are ink. `--surface` is the background the
+  palette was validated against, so keep it and `palette.ts` in step.
 - MapLibre 6 needs its worker URL handed over (`?worker&url` +
   `setWorkerUrl`, as in ratikka); CI fails the build if the worker chunk is
   missing from `dist/assets`.
