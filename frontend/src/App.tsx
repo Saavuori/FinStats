@@ -3,7 +3,6 @@ import {
   ArrowLeft,
   BarChart3,
   Check,
-  Database,
   Download,
   Link2,
   Loader2,
@@ -275,13 +274,11 @@ export default function App() {
   return (
     <div className="app">
       <header className="topbar">
-        <div className="brand">
-          <Database size={20} className="brand-ico" />
-          <div>
-            <h1>finstats</h1>
-            <p>Statistics Finland data explorer</p>
-          </div>
-        </div>
+        <h1 className="brand">
+          <a href="/" onClick={(e) => followLink(e, '')}>
+            finstats
+          </a>
+        </h1>
         <button className="icon-btn" onClick={toggleTheme} aria-label="Toggle theme">
           {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
         </button>
@@ -290,9 +287,7 @@ export default function App() {
       {/* Kept mounted while a table is open, so going back finds the same search. */}
       <main className="landing" hidden={!!picked}>
         <p className="lede">
-          Explore thousands of open statistical tables from Tilastokeskus — population, economy,
-          housing, environment and more — as interactive charts, maps and tables you can share and
-          download. Start from a popular table, see what was just published, or search everything.
+          Thousands of open tables from Statistics Finland, as charts, maps and data you can share.
         </p>
 
         {loadingMeta && (
@@ -349,27 +344,38 @@ export default function App() {
             </aside>
 
             <section className="viz">
-              <div className="viz-tabs">
-                <button className={shownView === 'chart' ? 'on' : ''} onClick={() => setView('chart')}>
-                  <BarChart3 size={15} /> Chart
-                </button>
-                <button
-                  className={shownView === 'map' ? 'on' : ''}
-                  onClick={() => setView('map')}
-                  disabled={!levels.length}
-                  title={
-                    levels.length
-                      ? ''
-                      : geoVar
-                        ? 'Statistics Finland publishes no map boundaries for these areas'
-                        : 'This table has no regional dimension'
-                  }
-                >
-                  <MapIcon size={15} /> Map
-                </button>
-                <button className={shownView === 'table' ? 'on' : ''} onClick={() => setView('table')}>
-                  <Table2 size={15} /> Table
-                </button>
+              <div className="viz-bar">
+                <div className="seg">
+                  <button
+                    aria-pressed={shownView === 'chart'}
+                    className={shownView === 'chart' ? 'on' : ''}
+                    onClick={() => setView('chart')}
+                  >
+                    <BarChart3 size={15} /> Chart
+                  </button>
+                  <button
+                    aria-pressed={shownView === 'map'}
+                    className={shownView === 'map' ? 'on' : ''}
+                    onClick={() => setView('map')}
+                    disabled={!levels.length}
+                    title={
+                      levels.length
+                        ? ''
+                        : geoVar
+                          ? 'Statistics Finland publishes no map boundaries for these areas'
+                          : 'This table has no regional dimension'
+                    }
+                  >
+                    <MapIcon size={15} /> Map
+                  </button>
+                  <button
+                    aria-pressed={shownView === 'table'}
+                    className={shownView === 'table' ? 'on' : ''}
+                    onClick={() => setView('table')}
+                  >
+                    <Table2 size={15} /> Table
+                  </button>
+                </div>
                 {loadingData && <Loader2 size={15} className="spin viz-spin" aria-label="Loading" />}
                 <div className="viz-actions">
                   <button className="action" onClick={copyLink} title="Copy a link to exactly this view">

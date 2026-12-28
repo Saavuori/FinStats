@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type MouseEvent } from 'react'
-import { BarChart3, Map as MapIcon, Table2, ChevronDown } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { browse, cleanTitle, recentTables, tableRef, type Lang, type SearchHit } from '../lib/pxweb'
 import { STARTERS } from '../lib/starters'
 import { writeUrl } from '../lib/urlstate'
@@ -96,12 +96,12 @@ function Discover({ lang, onLink, onSelect }: Props) {
             return (
               <li key={s.title}>
                 <a href={href} onClick={(e) => onLink(e, href)}>
-                  <span className="featured-head">
-                    {s.state.view === 'map' ? <MapIcon size={15} /> : <BarChart3 size={15} />}
-                    {s.title}
-                  </span>
+                  <span className="featured-head">{s.title}</span>
                   <span className="featured-blurb">{s.blurb}</span>
-                  {updated && <span className="featured-date">Updated {shortDate(updated)}</span>}
+                  <span className="featured-date">
+                    {s.state.view === 'map' ? 'Map' : 'Chart'}
+                    {updated && ` · updated ${shortDate(updated)}`}
+                  </span>
                 </a>
               </li>
             )
@@ -125,22 +125,23 @@ function Discover({ lang, onLink, onSelect }: Props) {
                     {relativeDay(r.published)}
                   </span>
                 </div>
-                <ul className="node-list release-tables">
-                  {shown.map((t) => (
-                    <li key={t.id}>
-                      <button onClick={() => onSelect(tableRef(r.path, t.id), cleanTitle(t.title))}>
-                        <Table2 size={15} className="ico-table" />
-                        <span className="node-text">{cleanTitle(t.title)}</span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-                {r.tables.length > PREVIEW && (
-                  <button className="release-more" onClick={() => toggle(key)}>
-                    <ChevronDown size={14} className={open.has(key) ? 'flip' : ''} />
-                    {open.has(key) ? 'Show fewer' : `${r.tables.length - PREVIEW} more tables`}
-                  </button>
-                )}
+                <div className="release-body">
+                  <ul className="node-list">
+                    {shown.map((t) => (
+                      <li key={t.id}>
+                        <button onClick={() => onSelect(tableRef(r.path, t.id), cleanTitle(t.title))}>
+                          <span className="node-text">{cleanTitle(t.title)}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                  {r.tables.length > PREVIEW && (
+                    <button className="release-more" onClick={() => toggle(key)}>
+                      <ChevronDown size={14} className={open.has(key) ? 'flip' : ''} />
+                      {open.has(key) ? 'Show fewer' : `${r.tables.length - PREVIEW} more tables`}
+                    </button>
+                  )}
+                </div>
               </li>
             )
           })}

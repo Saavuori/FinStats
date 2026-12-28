@@ -102,7 +102,7 @@ function ChartView({ cube, theme, kind, xId, onKind, onX }: Props) {
             <ArrowDownWideNarrow size={15} /> Rank
           </button>
         )}
-        <div className="seg">
+        <div className="seg seg-end">
           <button className={form === 'line' ? 'on' : ''} aria-pressed={form === 'line'} onClick={() => onKind('line')}>
             <LineIcon size={15} /> Line
           </button>
@@ -197,8 +197,8 @@ function Panel({ data, title, series, unit, form, horizontal, rowCount, compact 
           <BarChart data={data} layout="vertical" barGap={2} margin={{ top: 4, right: 24, bottom: 4, left: 8 }}>
             <CartesianGrid stroke="var(--grid)" horizontal={false} />
             {/* On top: a ranking can run hundreds of bars down the page. */}
-            <XAxis type="number" orientation="top" stroke="var(--axis)" tick={tick} tickFormatter={tickNumber} />
-            <YAxis type="category" dataKey="x" stroke="var(--axis)" tick={tick} width={170} interval={0} />
+            <XAxis type="number" orientation="top" axisLine={false} tickLine={false} tick={tick} tickFormatter={tickNumber} />
+            <YAxis type="category" dataKey="x" stroke="var(--axis)" tickLine={false} tick={tick} width={170} interval={0} />
             <Tooltip content={tooltip} cursor={{ fill: 'var(--surface-2)' }} />
             {series.map(({ index, name, color }) => (
               <Bar key={index} dataKey={`s${index}`} name={name} fill={color} maxBarSize={24} radius={[0, 4, 4, 0]} />
@@ -217,9 +217,9 @@ function Panel({ data, title, series, unit, form, horizontal, rowCount, compact 
         {form === 'line' ? (
           <LineChart data={data} margin={{ top: 8, right: 24, bottom: 8, left: 8 }}>
             <CartesianGrid stroke="var(--grid)" vertical={false} />
-            <XAxis dataKey="x" stroke="var(--axis)" tick={tick} minTickGap={24} />
+            <XAxis dataKey="x" stroke="var(--axis)" tickLine={false} tick={tick} minTickGap={24} />
             {/* A trend reads against its own range; a zero baseline flattens it. */}
-            <YAxis stroke="var(--axis)" tick={tick} tickFormatter={tickNumber} width={72} domain={['auto', 'auto']} />
+            <YAxis axisLine={false} tickLine={false} tick={tick} tickFormatter={tickNumber} width={72} domain={['auto', 'auto']} />
             <Tooltip content={tooltip} cursor={{ stroke: 'var(--axis)' }} />
             {series.map(({ index, name, color }) => (
               <Line
@@ -238,8 +238,8 @@ function Panel({ data, title, series, unit, form, horizontal, rowCount, compact 
         ) : (
           <BarChart data={data} barGap={2} margin={{ top: 8, right: 24, bottom: 8, left: 8 }}>
             <CartesianGrid stroke="var(--grid)" vertical={false} />
-            <XAxis dataKey="x" stroke="var(--axis)" tick={tick} minTickGap={12} />
-            <YAxis stroke="var(--axis)" tick={tick} tickFormatter={tickNumber} width={72} />
+            <XAxis dataKey="x" stroke="var(--axis)" tickLine={false} tick={tick} minTickGap={12} />
+            <YAxis axisLine={false} tickLine={false} tick={tick} tickFormatter={tickNumber} width={72} />
             <Tooltip content={tooltip} cursor={{ fill: 'var(--surface-2)' }} />
             {series.map(({ index, name, color }) => (
               <Bar key={index} dataKey={`s${index}`} name={name} fill={color} maxBarSize={24} radius={[4, 4, 0, 0]} />
